@@ -27,4 +27,14 @@ if(NOT ANDROID_ABI)
   set(ANDROID_ABI arm64-v8a)
 endif()
 
+# Support 16 KB page sizes in android
+# https://developer.android.com/guide/practices/page-sizes#compile-r26-lower
+if(${CMAKE_VERSION} VERSION_LESS "3.13")
+  set (CMAKE_SHARED_LINKER_FLAGS "-Wl,-z,max-page-size=16384")
+  set (CMAKE_SHARED_LINKER_FLAGS "-Wl,-z,common-page-size=16384")
+else()
+  add_link_options("-Wl,-z,max-page-size=16384")
+  add_link_options("-Wl,-z,common-page-size=16384")
+endif()
+
 include("${DRACO_ANDROID_NDK_PATH}/build/cmake/android.toolchain.cmake")
